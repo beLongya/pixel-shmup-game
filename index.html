@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="gbk" />
+    <meta http-equiv="Content-Type" content="text/html; charset=gbk" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>像素星空巡航</title>
+    <link rel="stylesheet" href="style.css" charset="gbk" />
+  </head>
+  <body>
+    <main class="shell" aria-label="像素星空巡航游戏">
+      <section class="hud" aria-label="游戏状态">
+        <div>
+          <span>分数</span>
+          <strong id="score">000000</strong>
+        </div>
+        <div>
+          <span>血量</span>
+          <strong id="hpText">40/40</strong>
+        </div>
+        <div>
+          <span>关卡</span>
+          <strong id="level">1</strong>
+        </div>
+        <button id="restart" type="button" title="重新开始">R</button>
+      </section>
+      <section class="meters" aria-label="玩家状态条">
+        <div class="meter">
+          <span>血量</span>
+          <i id="hpBar"></i>
+        </div>
+        <div class="meter exp">
+          <span>经验</span>
+          <i id="xpBar"></i>
+        </div>
+      </section>
+
+      <div class="game-frame">
+        <canvas id="game" width="640" height="960" aria-label="竖版飞行射击游戏"></canvas>
+        <div id="overlay" class="overlay">
+          <h1>像素星空巡航</h1>
+          <p>选择模式与战机</p>
+          <div class="mode-select" aria-label="选择游戏模式">
+            <button class="mode-card is-selected" type="button" data-mode="endless" aria-pressed="true">
+              <strong>无尽模式</strong>
+              <small>快速开局，持续刷怪升级</small>
+            </button>
+            <button class="mode-card" type="button" data-mode="campaign" aria-pressed="false">
+              <strong>闯关模式</strong>
+              <small>20 个关卡，每关约 3-4 分钟</small>
+            </button>
+          </div>
+          <div class="stage-select hidden" aria-label="选择闯关关卡">
+            <button class="stage-card is-selected" type="button" data-stage="0" aria-pressed="true">
+              <strong>第一关</strong>
+              <small>轨道巡逻线</small>
+            </button>
+            <button class="stage-card" type="button" data-stage="1" aria-pressed="false">
+              <strong>第二关</strong>
+              <small>破碎防线</small>
+            </button>
+            <button class="stage-card" type="button" data-stage="2" aria-pressed="false">
+              <strong>第三关</strong>
+              <small>轨道炮阵</small>
+            </button>
+          </div>
+          <div class="plane-select" aria-label="选择玩家战机">
+            <button class="plane-card is-selected" type="button" data-plane="assault" aria-pressed="true">
+              <span class="plane-preview" aria-hidden="true"></span>
+              <strong>突击型</strong>
+              <small>均衡机炮</small>
+            </button>
+            <button class="plane-card" type="button" data-plane="laser" aria-pressed="false">
+              <span class="plane-preview" aria-hidden="true"></span>
+              <strong>激光型</strong>
+              <small>直线贯穿</small>
+            </button>
+            <button class="plane-card" type="button" data-plane="missile" aria-pressed="false">
+              <span class="plane-preview" aria-hidden="true"></span>
+              <strong>导弹型</strong>
+              <small>自动追踪</small>
+            </button>
+            <button class="plane-card" type="button" data-plane="guardian" aria-pressed="false">
+              <span class="plane-preview" aria-hidden="true"></span>
+              <strong>护卫型</strong>
+              <small>护盾僚机</small>
+            </button>
+          </div>
+          <button id="start" type="button">开始</button>
+        </div>
+        <div id="upgradePanel" class="upgrade-panel hidden" aria-label="选择升级">
+          <h2>升级</h2>
+          <p>选择一项强化</p>
+          <div id="upgradeChoices" class="upgrade-choices"></div>
+        </div>
+        <div id="missionPanel" class="mission-panel hidden" aria-label="关卡状态">
+          <h2 id="missionTitle">关卡完成</h2>
+          <p id="missionText">准备进入下一关</p>
+          <button id="missionButton" type="button">继续</button>
+        </div>
+      </div>
+
+      <img class="asset-preview" src="assets/pixel-shooter-sheet.png" alt="生成的像素风飞行射击素材图" />
+    </main>
+
+    <script src="game.js" charset="gbk"></script>
+  </body>
+</html>

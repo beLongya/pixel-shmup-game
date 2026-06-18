@@ -1,0 +1,19 @@
+# Local and OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Runtime caches and temporary outputs
+.cache/
+tmp/
+temp/
+*.log
+
+# Generated/source art that is not needed to run the game
+assets/**/source/
+*-source.png
+*-raw.png
+
+# Non-runtime design attachments
+design-stages-3-8.docx
+
